@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Job Application Hub — Viciali Nitya Larissa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-canvas: #0b0f14;
+    --bg-surface: #11161d;
+    --bg-elevated: #171d26;
+    --bg-hover: #1e2632;
+    --bg-inset: #0d1218;
+
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-default: rgba(255, 255, 255, 0.13);
+    --border-strong: rgba(255, 255, 255, 0.22);
+
+    --text-primary: #e6edf3;
+    --text-secondary: #9aa7b8;
+    --text-muted: #6e7d91;
+
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, 0.13);
+    --accent-border: rgba(88, 166, 255, 0.28);
+
+    --success: #3fb950;
+    --success-soft: rgba(63, 185, 80, 0.13);
+    --success-border: rgba(63, 185, 80, 0.28);
+
+    --warn: #d29922;
+    --warn-soft: rgba(210, 153, 34, 0.14);
+    --warn-border: rgba(210, 153, 34, 0.30);
+
+    --danger: #f85149;
+    --danger-soft: rgba(248, 81, 73, 0.14);
+    --danger-border: rgba(248, 81, 73, 0.30);
+
+    --teal: #39c5cf;
+    --teal-soft: rgba(57, 197, 207, 0.13);
+    --teal-border: rgba(57, 197, 207, 0.28);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { color-scheme: dark; overflow-x: hidden; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-size: 13.5px;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+  ::-webkit-scrollbar-thumb { background: #263040; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #36455a; }
+
+  /* Sticky glass top bar */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(17, 22, 29, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 20px 0;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1f6feb 0%, #39c5cf 100%);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0b0f14;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset;
+  }
+  .brand h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+  .brand p {
+    font-size: 11.8px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+  .brand p .dot { color: var(--text-muted); margin: 0 5px; }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: var(--radius-sm);
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0f14;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #79b8ff; border-color: #79b8ff; }
+  .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-default);
+  }
+  .btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border-subtle);
+  }
+  .btn-ghost:hover { background: var(--bg-elevated); color: var(--text-primary); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+
+  /* Desktop Tabs */
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    position: relative;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: 10px 14px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn.active { color: var(--text-primary); font-weight: 600; }
+  .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--accent);
+  }
+  .tab-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+  .tab-btn.active .tab-count {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  /* Mobile Bottom Navigation (hidden on desktop) */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(17, 22, 29, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-default);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .mobile-nav button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 6px 4px;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .mobile-nav button svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .mobile-nav button.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1240px;
+    margin: 22px auto 52px;
+    padding: 0 20px;
+  }
+  .tab-panel { display: none; animation: fadeUp 0.18s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .kpi-card:hover { border-color: var(--border-default); background: var(--bg-elevated); }
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .kpi-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .kpi-val {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub { font-size: 11.8px; color: var(--text-secondary); margin-top: 5px; }
+
+  /* Generic Cards */
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .card-head h2 {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .card-head span { font-size: 12px; color: var(--text-muted); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Checklist */
+  .checklist { list-style: none; display: grid; gap: 8px; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    font-size: 12.8px;
+    color: var(--text-secondary);
+  }
+  .checklist li strong { color: var(--text-primary); font-weight: 600; }
+  .checklist input[type="checkbox"] {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .checklist li.checked label { text-decoration: line-through; color: var(--text-muted); }
+
+  /* Strategy Items */
+  .strat-item {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+  }
+  .strat-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+  .strat-desc { font-size: 12.2px; color: var(--text-secondary); line-height: 1.48; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .b-st { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+  .b-t  { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .b-m  { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+  .b-s  { background: rgba(148,163,184,0.12); color: var(--text-secondary); border-color: rgba(148,163,184,0.22); }
+  .b-match { background: var(--success-soft); color: var(--success); border-color: var(--success-border); font-variant-numeric: tabular-nums; }
+  .b-cv { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .b-num { background: var(--bg-elevated); color: var(--text-muted); border-color: var(--border-subtle); font-variant-numeric: tabular-nums; }
+
+  /* Filters Bar */
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(130px, 1fr)) auto;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .filters input, .filters select, .status-select, .note-input, .linkedin-form input {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    width: 100%;
+  }
+  .filters input, .filters select { padding: 9px 11px; font-size: 12.8px; }
+  .filters input::placeholder, .note-input::placeholder, .linkedin-form input::placeholder { color: var(--text-muted); }
+  .filters input:focus, .filters select:focus, .status-select:focus, .note-input:focus, .linkedin-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.16);
+  }
+
+  /* Responsive Job Cards (ZERO horizontal clipping!) */
+  .jobs-list {
+    display: grid;
+    gap: 12px;
+  }
+  .job-card {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .job-card:hover {
+    border-color: var(--border-default);
+    background: #10161f;
+  }
+  .job-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .job-main { min-width: 0; flex: 1 1 320px; }
+  .job-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .job-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+  .job-subline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+    margin-top: 4px;
+    font-size: 12.2px;
+    color: var(--text-secondary);
+  }
+  .job-company { color: var(--accent); font-weight: 600; }
+
+  .job-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .status-select {
+    width: auto;
+    min-width: 132px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--bg-elevated);
+  }
+
+  .job-card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+    gap: 14px;
+    padding-top: 12px;
+    align-items: start;
+  }
+  .job-details {
+    display: grid;
+    gap: 7px;
+    font-size: 12.4px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .job-details strong { color: var(--text-primary); font-weight: 600; }
+  .job-match-box {
+    color: #b7ebd0;
+    background: rgba(63, 185, 80, 0.08);
+    border-left: 2.5px solid var(--success);
+    padding: 6px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+  }
+  .job-note-warn {
+    color: #f0d08a;
+    background: rgba(210, 153, 34, 0.08);
+    border-left: 2.5px solid var(--warn);
+    padding: 6px 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 11.8px;
+  }
+
+  .job-side {
+    display: grid;
+    gap: 9px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .meta-row .ml { color: var(--text-muted); }
+  .meta-row .mv { color: var(--text-primary); font-weight: 600; text-align: right; }
+  .note-input {
+    min-height: 54px;
+    padding: 7px 9px;
+    font-size: 12px;
+    resize: vertical;
+  }
+
+  /* Portal Cards Grid (also zero overflow on mobile!) */
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .portal-card {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 15px;
+    display: grid;
+    gap: 7px;
+  }
+  .portal-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .portal-link {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .portal-link:hover { color: var(--accent); }
+  .portal-meta { font-size: 11.5px; color: var(--text-muted); }
+  .portal-note { font-size: 12px; color: var(--text-secondary); line-height: 1.48; }
+
+  /* Template Cards */
+  .tpl-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .tpl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tpl-head h3 { font-size: 14.5px; font-weight: 600; color: var(--text-primary); line-height: 1.35; }
+  .tpl-subject {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tpl-subject strong { color: var(--text-primary); }
+  .tpl-body {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 15px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d4dce6;
+  }
+  .tpl-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+  /* LinkedIn Generator */
+  .linkedin-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .linkedin-form label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .linkedin-form input { padding: 9px 11px; font-size: 13px; }
+
+  /* CV Preview */
+  .cv-switcher { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .cv-tab {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12.5px;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  .cv-tab:hover { color: var(--text-primary); background: var(--bg-elevated); }
+  .cv-tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+  .cv-info-bar {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .cv-info-bar strong { color: var(--text-primary); }
+  .cv-desk {
+    background: #0d1218;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+  }
+  .cv-frame-wrap {
+    width: 100%;
+    max-width: 820px;
+    height: 820px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+  .cv-frame-wrap iframe { width: 100%; height: 100%; border: none; background: #fff; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    padding: 18px 20px 34px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  code {
+    background: var(--bg-elevated);
+    color: var(--teal);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 980px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .filters { grid-template-columns: 1fr 1fr; }
+    .filters input[type="text"] { grid-column: 1 / -1; }
+    .job-card-body { grid-template-columns: 1fr; }
+    .linkedin-form { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: 12px 14px; }
+    .header-top { padding-bottom: 0; }
+    .brand h1 { font-size: 14.5px; }
+    .brand p { font-size: 11px; }
+    .header-actions { width: 100%; }
+    .header-actions .btn { flex: 1; font-size: 11.8px; padding: 8px 10px; }
+
+    /* Hide top tabs on HP, show thumb-friendly bottom nav */
+    nav.tabs { display: none; }
+    .mobile-nav { display: grid; }
+
+    main { padding: 0 12px; margin: 14px auto 96px; }
+    footer { padding-bottom: 92px; }
+
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-card { padding: 13px 14px; }
+    .kpi-val { font-size: 22px; }
+    .kpi-sub { font-size: 11px; }
+
+    .card, .tpl-card { padding: 14px; border-radius: var(--radius-md); }
+    .filters { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .filters button { grid-column: 1 / -1; width: 100%; }
+
+    .job-card { padding: 13px; }
+    .job-actions { width: 100%; }
+    .job-actions .btn, .job-actions .status-select { flex: 1; min-height: 38px; }
+
+    .tpl-subject { flex-direction: column; align-items: stretch; }
+    .tpl-actions .btn, .tpl-head .btn { width: 100%; min-height: 40px; }
+
+    .cv-switcher { flex-direction: column; }
+    .cv-tab { width: 100%; text-align: left; }
+    .cv-info-bar .btn { width: 100%; }
+    .cv-desk { padding: 6px; }
+    .cv-frame-wrap { height: 500px; }
+
+    .toast {
+      bottom: 84px;
+      left: 16px;
+      right: 16px;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark">VN</div>
+        <div>
+          <h1>Job Application Hub — Viciali Nitya Larissa</h1>
+          <p>S1 Teknik Pertambangan ITB (IPK 3,25)<span class="dot">&bull;</span>Januari 2027</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="files/Viciali_Loker_Aktif_Jan2027.xlsx" download>Download Excel</a>
+        <button class="btn btn-primary" onclick="exportCSV()">Export CSV</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">Ringkasan</button>
+      <button class="tab-btn" data-tab="tracker">Tracker Loker <span class="tab-count">22</span></button>
+      <button class="tab-btn" data-tab="templates">Template Pesan <span class="tab-count">5+1</span></button>
+      <button class="tab-btn" data-tab="cv">Preview CV <span class="tab-count">3</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>Checklist Sebelum Kirim Lamaran</h2>
+          <span>Tersimpan otomatis</span>
+        </div>
+        <ul class="checklist" id="checklistBox">
+          <li><input type="checkbox" id="chk1"><label for="chk1">Sesuaikan <strong>nama perusahaan</strong> dan <strong>posisi</strong> pada subject &amp; isi pesan.</label></li>
+          <li><input type="checkbox" id="chk2"><label for="chk2">Lampirkan <strong>versi CV PDF yang tepat</strong> sesuai rekomendasi di tab Tracker Loker.</label></li>
+          <li><input type="checkbox" id="chk3"><label for="chk3">Untuk kolom <em>"Pitch / Pesan ke HR"</em> di Jobstreet (Lamaran Cepat), gunakan versi singkat (4–5 kalimat).</label></li>
+          <li><input type="checkbox" id="chk4"><label for="chk4">Prioritaskan lowongan <strong>Sangat Tinggi</strong> dan deadline dekat (<strong>PAMA: 10 Jan 2027</strong>).</label></li>
+          <li><input type="checkbox" id="chk5"><label for="chk5">Siapkan sertifikat bahasa Inggris (TOEFL/IELTS) dan hindari lowongan yang meminta biaya rekrutmen.</label></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Strategi &amp; Profil Versi CV</h2>
+          <span>Ringkasan panduan</span>
+        </div>
+        <div id="strategyList" style="display:grid; gap:8px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Ringkasan Pengecekan Portal Resmi</h2>
+        <span>Diverifikasi 1 Januari 2027</span>
+      </div>
+      <div class="portal-grid" id="portalGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TRACKER (RESPONSIVE CARDS — NO HORIZONTAL CUTOFF!) -->
+  <section id="tab-tracker" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>Tracker Lowongan Aktif &amp; Cocok</h2>
+        <span id="resultCount">Menampilkan 22 dari 22 lowongan</span>
+      </div>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Cari perusahaan, posisi, lokasi, atau syarat...">
+        <select id="filterPrioritas">
+          <option value="">Semua Prioritas</option>
+          <option value="Sangat Tinggi">Sangat Tinggi</option>
+          <option value="Tinggi">Tinggi</option>
+          <option value="Menengah">Menengah</option>
+          <option value="Stretch / Catatan">Stretch / Catatan</option>
+        </select>
+        <select id="filterSumber">
+          <option value="">Semua Sumber</option>
+          <option value="Jobstreet">Jobstreet</option>
+          <option value="Portal Resmi">Portal Resmi</option>
+        </select>
+        <select id="filterStatus">
+          <option value="">Semua Status</option>
+          <option value="Belum Apply">Belum Apply</option>
+          <option value="Sudah Apply">Sudah Apply</option>
+          <option value="Interview">Interview</option>
+          <option value="Tunggu Kabar">Tunggu Kabar</option>
+          <option value="Ditolak">Ditolak</option>
+          <option value="Lewati">Lewati</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="resetFilters()">Reset</button>
+      </div>
+      <div class="jobs-list" id="jobsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TEMPLATES -->
+  <section id="tab-templates" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>Generator Pesan LinkedIn / Networking</h2>
+        <span>Isi otomatis secara real-time</span>
+      </div>
+      <div class="linkedin-form">
+        <div>
+          <label for="liNama">Nama Kakak / HR</label>
+          <input type="text" id="liNama" placeholder="Contoh: Raka" oninput="updateLinkedInMsg()">
+        </div>
+        <div>
+          <label for="liPosisi">Nama Posisi</label>
+          <input type="text" id="liPosisi" placeholder="Contoh: Jr. Mine Engineer - BD" oninput="updateLinkedInMsg()">
+        </div>
+        <div>
+          <label for="liPerusahaan">Nama Perusahaan</label>
+          <input type="text" id="liPerusahaan" placeholder="Contoh: PT Mineral Alam Abadi" oninput="updateLinkedInMsg()">
+        </div>
+      </div>
+      <div class="tpl-body" id="linkedinPreview"></div>
+      <div class="tpl-actions">
+        <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('linkedinPreview').innerText, 'Pesan LinkedIn berhasil disalin')">Copy Pesan LinkedIn</button>
+      </div>
+    </div>
+
+    <div id="templateContainer"></div>
+  </section>
+
+  <!-- TAB 4: CV PREVIEW -->
+  <section id="tab-cv" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>Preview &amp; Download 3 Versi CV</h2>
+        <span>Lembar A4 tetap putih agar akurat</span>
+      </div>
+      <div class="cv-switcher">
+        <button class="cv-tab active" data-cv="cv1">CV 1 — Compliance &amp; Regulatory</button>
+        <button class="cv-tab" data-cv="cv2">CV 2 — Mine Planning &amp; Regulatory</button>
+        <button class="cv-tab" data-cv="cv3">CV 3 — Operations &amp; Analyst</button>
+      </div>
+      <div class="cv-info-bar">
+        <div id="cvMeta"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; width:auto;">
+          <a id="cvOpenHtml" class="btn btn-secondary btn-sm" target="_blank">Buka HTML</a>
+          <a id="cvDownloadPdf" class="btn btn-primary btn-sm" download>Download PDF</a>
+        </div>
+      </div>
+      <div class="cv-desk">
+        <div class="cv-frame-wrap">
+          <iframe id="cvFrame" title="Preview CV"></iframe>
+        </div>
+      </div>
+      <p style="font-size:11.5px; color:var(--text-muted); margin-top:12px;">
+        Pastikan folder <code>files/</code> berada satu level dengan <code>index.html</code> agar pratinjau HTML dan tombol download PDF/Excel berjalan lancar.
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav" aria-label="Navigasi HP">
+  <button class="active" data-tab="overview">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Ringkasan</span>
+  </button>
+  <button data-tab="tracker">
+    <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+    <span>Tracker</span>
+  </button>
+  <button data-tab="templates">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Template</span>
+  </button>
+  <button data-tab="cv">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+    <span>CV PDF</span>
+  </button>
+</nav>
+
+<footer>
+  Job Application Hub &bull; Viciali Nitya Larissa &bull; Status lamaran &amp; checklist tersimpan otomatis di browser (localStorage).
+</footer>
+
+<div class="toast" id="toast">Tersalin!</div>
+
+<script>
+const JOBS_DATA = [{"no": 1, "prioritas": "Sangat Tinggi", "match": 96, "perusahaan": "PT Mineral Alam Abadi (Mineral Alam Abadi Group)", "posisi": "Jr. Mine Engineer - Business Development", "sumber": "Jobstreet", "lokasi": "Jakarta Barat, Jakarta Raya", "syarat": "S1 Teknik Pertambangan; min. 1–3 thn pengalaman industri tambang (nikel/batubara); paham mine planning, mine design, production scheduling, FS & RKAB; Excel & Surpac/Minescape/Vulcan.", "gaji": "Not disclosed", "deadline": "4 hari lalu", "alasan": "Bullseye: S1 Pertambangan ITB, pengalaman menyusun RKAB & FS (Quantus 7 bln), Surpac/Minescape, dan total ~13 bln pengalaman relevan.", "catatan": "Minta min. 1–3 thn (posisi Jr.); total pengalaman Quantus 7 bln + MagangHub PPBMN ESDM 6 bln (+ BSI) bisa ditonjolkan.", "link": "https://id.jobstreet.com/id/job/96673745", "cv": "Mine Planning & Regulatory", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 2, "prioritas": "Sangat Tinggi", "match": 95, "perusahaan": "Sinarmas Mining", "posisi": "Compliance and Reporting Specialist (Site Matarape)", "sumber": "Jobstreet", "lokasi": "Sulawesi Tengah", "syarat": "S1 Teknik Pertambangan/Geodesi/Geomatika; fresh grad s.d. maks. 3 thn pengalaman GIS/pemetaan/reporting; mahir ArcGIS & MS Office; paham regulasi tambang (nilai plus). PKWT 12 bln.", "gaji": "Not disclosed", "deadline": "8 hari lalu", "alasan": "Kombinasi langka: S1 Pertambangan + ArcGIS + reporting/regulasi tambang (RKAB/perizinan Quantus 7 bln & MagangHub PPBMN ESDM 6 bln).", "catatan": "Penempatan site Sulawesi Tengah; kontrak PKWT 12 bulan.", "link": "https://id.jobstreet.com/id/job/96636414", "cv": "Compliance & Regulatory", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 3, "prioritas": "Sangat Tinggi", "match": 94, "perusahaan": "PT Hasnur Riung Sinergi", "posisi": "HRS FRESH GRADUATE DEVELOPMENT PROGRAM 2027! (FGDP Engineering / Production)", "sumber": "Jobstreet", "lokasi": "Bekasi, Jabar (penempatan seluruh jobsite)", "syarat": "S1 Teknik Pertambangan/Geologi/Geodesi/Sipil; IPK min. 3,00; fresh grad s.d. maks. 2 thn pengalaman. Nilai plus: magang tambang/geotek, Surpac/Minescape, ArcGIS, MS Excel.", "gaji": "Not disclosed", "deadline": "30+ hari lalu", "alasan": "Semua syarat utama & nilai plus terpenuhi: ITB, IPK 3,25, magang BSI, Surpac, Minescape, ArcGIS, dan Excel.", "catatan": "Sudah tayang 30+ hari tapi tombol Apply masih aktif per 1 Jan 2027 — sebaiknya segera daftar.", "link": "https://id.jobstreet.com/id/job/95615424", "cv": "Mine Planning & Technical", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 4, "prioritas": "Tinggi", "match": 90, "perusahaan": "Sinarmas Mining", "posisi": "ROM Team Leader (Site KalSel) - ENDP", "sumber": "Jobstreet", "lokasi": "Angsana, Kalimantan Selatan", "syarat": "S1 (diutamakan Teknik Pertambangan); 1–2 thn pengalaman operasi tambang (ROM/ops planning/supervisi); analisis data, evaluasi performa, regulasi K3 tambang.", "gaji": "Not disclosed", "deadline": "8 hari lalu", "alasan": "S1 Pertambangan level 1–2 thn yang menggabungkan perencanaan operasional, analisis data, dan kepatuhan K3 tambang.", "catatan": "Penempatan site Kalimantan Selatan.", "link": "https://id.jobstreet.com/id/job/96636516", "cv": "Operations & Analyst", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 5, "prioritas": "Tinggi", "match": 89, "perusahaan": "Global Energi Lestari", "posisi": "Data Analyst (Coal Hauling Operations)", "sumber": "Jobstreet", "lokasi": "Riau", "syarat": "S1 Teknik Pertambangan/Industri/Statistika/dll; min. 1–2 thn pengalaman Data/Operational Analyst (diutamakan batubara/alat berat); visualisasi data & GPS/FMS.", "gaji": "Not disclosed", "deadline": "17 hari lalu", "alasan": "Nyambung langsung dengan laporan produktivitas alat berat di BSI, rekap data PPBMN ESDM 6 bln, dan Advanced Excel.", "catatan": "Penempatan Riau; sebutkan pengalaman produktivitas alat berat & analisis data di CV.", "link": "https://id.jobstreet.com/id/job/96484936", "cv": "Operations & Analyst", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 6, "prioritas": "Tinggi", "match": 88, "perusahaan": "PT Elsaday Mulia", "posisi": "MINING ENGINEER", "sumber": "Jobstreet", "lokasi": "Pulau Gebe, Maluku Utara", "syarat": "Tidak mencantumkan batas tahun pengalaman kaku; tugas short/long-term mine planning, sequence, production scheduling, stripping ratio, monitoring OB/ore.", "gaji": "Not disclosed", "deadline": "21 hari lalu", "alasan": "Role inti Mine Planning & open-pit evaluation — sangat cocok dengan S1 Pertambangan ITB + Minescape/Surpac.", "catatan": "Penempatan site remote (Pulau Gebe, Maluku Utara).", "link": "https://id.jobstreet.com/id/job/96426231", "cv": "Mine Planning & Technical", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 7, "prioritas": "Tinggi", "match": 87, "perusahaan": "Indonesia Equipment Centre", "posisi": "Management Trainee Program (Batch 9)", "sumber": "Jobstreet", "lokasi": "Sulawesi Tenggara", "syarat": "0–2 thn pengalaman; S1 (diutamakan Teknik/Matematika/Fisika); IPK min. 3,00 (PTN); siap kerja di lingkungan tambang; SIM A aktif; Bahasa Inggris baik.", "gaji": "Not disclosed", "deadline": "8 hari lalu", "alasan": "Program MT 0–2 thn untuk lulusan Teknik PTN (ITB, IPK 3,25) di sektor alat berat pertambangan.", "catatan": "Wajib SIM A aktif; cek kesiapan penempatan Sulawesi Tenggara.", "link": "https://id.jobstreet.com/id/job/96645314", "cv": "Operations & Analyst", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 8, "prioritas": "Tinggi", "match": 86, "perusahaan": "PT Universal Konsultan Indonesia", "posisi": "Permit & Regulatory", "sumber": "Jobstreet", "lokasi": "Jakarta Utara, Jakarta Raya", "syarat": "S1 Hukum atau bidang relevan; fresh graduate dipersilakan; paham dasar regulasi pemerintah, sistem perizinan (OSS, SIINas), verifikasi dokumen & compliance.", "gaji": "Rp 5.500.000 – Rp 6.500.000/bln", "deadline": "4 hari lalu", "alasan": "Konsultan perizinan & regulasi — sangat pas dengan Quantus 7 bln (perizinan/RKAB) + MagangHub PPBMN ESDM 6 bln.", "catatan": "Lebih mengutamakan S1 Hukum, tapi menerima bidang relevan; lokasi Jakarta (bisa tanpa pindah ke site).", "link": "https://id.jobstreet.com/id/job/96670005", "cv": "Compliance & Regulatory", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 9, "prioritas": "Tinggi", "match": 85, "perusahaan": "PT Merdeka Gold Resources (Merdeka Group)", "posisi": "Contract Officer (Lulusan Baru / Tetap)", "sumber": "Portal Resmi", "lokasi": "Jakarta", "syarat": "S1 (diutamakan Teknik); fresh grad maks. 2 thn pengalaman Contract Mgmt/Procurement/Supply Chain/terkait; Bahasa Inggris baik; mahir Excel & Word.", "gaji": "Not disclosed", "deadline": "30 Sep 2026 (masih open)", "alasan": "Grup induk PT Bumi Suksesindo (tempat magang Viciali!) + cocok dengan tata kelola dokumen kontrak PKP2B di ESDM 6 bln.", "catatan": "Jalur Supply Chain/Legal; tonjolkan pengalaman kontrak/BMN PKP2B & dokumen klien Quantus.", "link": "https://careers.merdekacoppergold.com/JobBoard?page=4", "cv": "Compliance & Regulatory", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 10, "prioritas": "Menengah", "match": 83, "perusahaan": "PT. Mahaguna Karya Indonesia", "posisi": "Land Administrator Staff", "sumber": "Jobstreet", "lokasi": "Kutai Barat, Kalimantan Timur", "syarat": "D3/S1 Administrasi/Pertanahan/Geografi/Geodesi/Hukum/terkait; min. 1 thn pengalaman administrasi lahan/GIS; paham perizinan tambang, MS Office & ArcGIS.", "gaji": "Not disclosed", "deadline": "24 hari lalu", "alasan": "Menggabungkan ArcGIS, dokumen perizinan tambang, dan tata kelola aset negara (PPBMN ESDM 6 bln).", "catatan": "Penempatan site Kutai Barat, Kalimantan Timur.", "link": "https://id.jobstreet.com/id/job/96356567", "cv": "Compliance & Regulatory", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 11, "prioritas": "Menengah", "match": 82, "perusahaan": "Pengiklan Anonim (Tambang Nikel Morowali)", "posisi": "Mine Rehab Specialist – Recontouring", "sumber": "Jobstreet", "lokasi": "Morowali, Sulawesi Tengah", "syarat": "S1 Kehutanan/Pertanian/bidang relevan (screening menanyakan pengalaman Teknik Pertambangan); min. 1–2 thn reklamasi & pascatambang; AutoCAD, ArcGIS, SIM A.", "gaji": "Not disclosed", "deadline": "28 hari lalu", "alasan": "Langsung memakai pengalaman menyusun Rencana Reklamasi & Pascatambang di Quantus 7 bln + ArcGIS.", "catatan": "Perusahaan anonim; tetap hati-hati & verifikasi saat tahap undangan interview. Butuh SIM A.", "link": "https://id.jobstreet.com/id/job/96304849", "cv": "Geotech & Reclamation", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 12, "prioritas": "Menengah", "match": 81, "perusahaan": "PT Petrosea Tbk", "posisi": "Maintenance Planner - Kalimantan Tengah (Barito Selatan)", "sumber": "Portal Resmi", "lokasi": "Barito Selatan, Kalimantan Tengah", "syarat": "S1 Teknik; min. 1 thn pengalaman (strategi maintenance heavy/mobile); paham Asset KPI, measurement & analysis, cost/capital engineering; Inggris nilai plus.", "gaji": "Not disclosed", "deadline": "Aktif (tanpa tanggal)", "alasan": "Kontraktor besar; cocok dengan Asset KPI/monev BMN ESDM 6 bln + laporan produktivitas alat berat BSI.", "catatan": "Fokus ke heavy/mobile maintenance planning (lebih ke mekanik/asset).", "link": "https://career.petrosea.com/job/Barito-Selatan-Maintenance-Planner-Kalimantan-Tengah/61897144/", "cv": "Operations & Analyst", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 13, "prioritas": "Menengah", "match": 80, "perusahaan": "PT Petrosea Tbk", "posisi": "Maintenance Planner - Kalimantan Tengah (Kapuas)", "sumber": "Portal Resmi", "lokasi": "Kabupaten Kapuas, Kalimantan Tengah", "syarat": "S1 Teknik; min. 1 thn pengalaman (strategi maintenance heavy/mobile); paham Asset KPI, measurement & analysis, cost/capital engineering; Inggris nilai plus.", "gaji": "Not disclosed", "deadline": "Aktif (tanpa tanggal)", "alasan": "Kontraktor besar; cocok dengan Asset KPI/monev BMN ESDM 6 bln + laporan produktivitas alat berat BSI.", "catatan": "Site berbeda (Kab. Kapuas) dengan posisi serupa di Barito Selatan.", "link": "https://career.petrosea.com/job/Kabupaten-Kapuas-Maintenance-Planner-Kalimantan-Tengah/60735444/", "cv": "Operations & Analyst", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 14, "prioritas": "Menengah", "match": 79, "perusahaan": "PT. Bahtera Permata Sarana Lancar", "posisi": "QC (Quality Control)", "sumber": "Jobstreet", "lokasi": "Musi Banyuasin, Sumatera Selatan", "syarat": "S1 Pertambangan/Geologi/Kimia; min. 1 thn pengalaman Coal QC; mahir Excel; paham komponen batubara & alur penambangan batubara; siap ditempatkan di site.", "gaji": "Not disclosed", "deadline": "16 hari lalu", "alasan": "S1 Pertambangan, level 1 thn, Excel & pemahaman batubara (plus analisis spontaneous combustion di CV).", "catatan": "Minta min. 1 thn spesifik Coal QC; penempatan site Sumsel.", "link": "https://id.jobstreet.com/id/job/96498515", "cv": "Operations & Analyst", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 15, "prioritas": "Menengah", "match": 78, "perusahaan": "PT. Geoservices", "posisi": "Junior Geotechnical Engineer", "sumber": "Jobstreet", "lokasi": "Cikarang Utara, Jawa Barat", "syarat": "S1 Teknik Geologi; fresh grad dipersilakan; mampu uji mekanika tanah, mekanika batuan & agregat; pelaporan teknis & ISO 17025/9001.", "gaji": "Not disclosed", "deadline": "1 hari lalu", "alasan": "Baru tayang 1 hari! Bekal Asisten Lab Mekanika Batuan ITB + fokus geoteknik & laporan teknis sangat relevan.", "catatan": "Tertulis S1 Teknik Geologi (beririsan dekat dengan Teknik Pertambangan — tetap layak coba).", "link": "https://id.jobstreet.com/id/job/96713541", "cv": "Geotech & Reclamation", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 16, "prioritas": "Menengah", "match": 77, "perusahaan": "PT Petrosea Tbk", "posisi": "Project Engineer (Murung Raya / Halmahera Timur)", "sumber": "Portal Resmi", "lokasi": "Murung Raya, Kalteng (juga buka di Halmahera Timur)", "syarat": "S1 Teknik; min. 1 thn pengalaman Project Engineer di sektor mineral dengan tim multikultural/subkontraktor; Inggris nilai plus.", "gaji": "Not disclosed", "deadline": "Aktif (tanpa tanggal)", "alasan": "Level 1 thn di kontraktor tambang tier-1; cocok untuk transisi dari Technical Analyst proyek mineral.", "catatan": "Tersedia juga di Halmahera Timur (job ID 62427344).", "link": "https://career.petrosea.com/job/Murung-Raya-Project-Engineer-Kalimantan-Tengah/60648744/", "cv": "Mine Planning & Technical", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 17, "prioritas": "Menengah", "match": 76, "perusahaan": "PT Merdeka Copper Gold Tbk", "posisi": "Inventory & Warehouse Officer (Lulusan Baru / Tetap)", "sumber": "Portal Resmi", "lokasi": "Surabaya, Jawa Timur", "syarat": "S1 (diutamakan Teknik); fresh grad maks. 3 thn pengalaman; familiar ERP & Microsoft Excel.", "gaji": "Not disclosed", "deadline": "01 Oct 2026 (masih open)", "alasan": "Grup induk BSI; mengutamakan S1 Teknik + pengalaman pengelolaan/rekapitulasi aset (PPBMN ESDM 6 bln).", "catatan": "Jalur logistik/inventori (opsi cadangan jika ingin tetap di Jawa/Merdeka Group).", "link": "https://careers.merdekacoppergold.com/JobBoard?page=3", "cv": "Operations & Analyst", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 18, "prioritas": "Stretch / Catatan", "match": 75, "perusahaan": "PT Pamapersada Nusantara (PAMA)", "posisi": "Business Development Officer (FGDP)", "sumber": "Portal Resmi", "lokasi": "Jakarta Head Office", "syarat": "S1 Teknik Pertambangan/Geologi/Sipil/dll; IPK min. 3,50; TOEFL min. 500; tidak buta warna; vaksin booster; belum ikut seleksi PAMA 1 thn terakhir.", "gaji": "Not disclosed", "deadline": "Deadline: 10 Jan 2027", "alasan": "S1 Pertambangan di HO Jakarta! Sangat cocok dengan pengalaman analisis teknis/FS Quantus & PPBMN ESDM.", "catatan": "PERHATIAN: Tertulis IPK min. 3,50 (CV Viciali 3,25) & butuh TOEFL min. 500. Tetap bisa dicoba bila bersedia gambling sebelum 10 Jan 2027.", "link": "https://career.pamapersada.com/v2/user/vacancy", "cv": "Mine Planning & Regulatory", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 19, "prioritas": "Stretch / Catatan", "match": 74, "perusahaan": "Powerchina Huadong Engineering Corporation Limited", "posisi": "Geology Engineer", "sumber": "Jobstreet", "lokasi": "Kalimantan Timur", "syarat": "S1 Teknik Geologi/Geoteknik/bidang terkait; min. 2 thn pengalaman, namun fresh grad dengan skill teknis kuat tetap dipertimbangkan; AutoCAD, slope stability, logging.", "gaji": "Rp 10.000.000 – Rp 15.000.000/bln", "deadline": "15 hari lalu", "alasan": "Gaji tinggi & transparan; secara eksplisit mempertimbangkan fresh grad dengan skill geoteknik/slope stability kuat.", "catatan": "Preferensi jurusan Geologi/Geoteknik & pengalaman 2 thn.", "link": "https://id.jobstreet.com/id/job/96523805", "cv": "Geotech & Reclamation", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 20, "prioritas": "Stretch / Catatan", "match": 73, "perusahaan": "PT Petrosea Tbk", "posisi": "Production Engineer (Barito Selatan / Paser)", "sumber": "Portal Resmi", "lokasi": "Barito Selatan, Kalteng (juga buka di Paser, Kaltim)", "syarat": "Diploma Teknik Geologi; min. 1 thn pengalaman industri tambang; pengalaman drill/blast & dewatering jadi nilai plus.", "gaji": "Not disclosed", "deadline": "Aktif (tanpa tanggal)", "alasan": "Punya Shot Plus (drill/blast software), pengalaman BSI open-pit & total >1 thn pengalaman sektor tambang.", "catatan": "Wording syarat menyebut Diploma Geology Engineering (bukan Mining). Tersedia juga di Paser, Kaltim (job ID 61416744).", "link": "https://career.petrosea.com/job/Barito-Selatan-Production-Engineer-Kalimantan-Tengah/62486144/", "cv": "Mine Planning & Technical", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 21, "prioritas": "Stretch / Catatan", "match": 72, "perusahaan": "PT Petrosea Tbk", "posisi": "Cost Controller - Kalimantan Tengah", "sumber": "Portal Resmi", "lokasi": "Kabupaten Kapuas, Kalimantan Tengah", "syarat": "D3 Teknik; min. 1 thn pengalaman heavy equipment maintenance operation; paham konsep Asset/Plant Costing & KPI.", "gaji": "Not disclosed", "deadline": "Aktif (tanpa tanggal)", "alasan": "Kombinasi analisis anggaran/RKAB (Quantus) + tata kelola aset (PPBMN ESDM) + alat berat (BSI).", "catatan": "Lebih fokus ke maintenance costing alat berat.", "link": "https://career.petrosea.com/job/Kabupaten-Kapuas-Cost-Controller-Kalimantan-Tengah/62161744/", "cv": "Operations & Analyst", "statusDefault": "Belum Apply", "notesDefault": ""}, {"no": 22, "prioritas": "Stretch / Catatan", "match": 71, "perusahaan": "PT Arnawarma Mineral Jaya", "posisi": "Mining Jr. Geologist", "sumber": "Jobstreet", "lokasi": "Jakarta Selatan, Jakarta Raya", "syarat": "S1 Geologi/Geosains/ilmu kebumian terkait; fresh grad s.d. 3 thn pengalaman eksplorasi/operasi tambang/konsultan; GIS, modelling, English.", "gaji": "Not disclosed", "deadline": "25 hari lalu", "alasan": "Lokasi Jakarta Selatan + konsultan/eksplorasi + ArcGIS & software pemodelan tambang.", "catatan": "Preferensi utama S1 Geologi/Geosains.", "link": "https://id.jobstreet.com/id/job/96337096", "cv": "Mine Planning & Technical", "statusDefault": "Belum Apply", "notesDefault": ""}];
+const PORTALS_DATA = [{"portal": "PT Petrosea Tbk", "link": "https://career.petrosea.com/", "tanggal": "01 Jan 2027", "total": "47 lowongan aktif", "status": "Ada yang cocok (~1 thn)", "catatan": "GDP 2027 BELUM/TIDAK tayang di portal resmi hari ini. Yang aktif & cocok dimasukkan ke Sheet 1 (Maintenance Planner, Project Engineer, Production Engineer, Cost Controller). Posisi Surveyor & SHE Officer butuh sertifikat POP/AK3."}, {"portal": "PT Merdeka Copper Gold Tbk", "link": "https://careers.merdekacoppergold.com/", "tanggal": "01 Jan 2027", "total": "38 lowongan aktif", "status": "Ada 2 posisi Lulusan Baru", "catatan": "Contract Officer (Jakarta) & Inventory/Warehouse Officer (Surabaya) masuk Sheet 1. Posisi Mining Project Analyst (3–5 thn), Environment Officer (2 thn), & Compliance Asst. Mgr (10 thn) belum cocok levelnya."}, {"portal": "PT Pamapersada Nusantara (PAMA)", "link": "https://career.pamapersada.com/v2/user/vacancy", "tanggal": "01 Jan 2027", "total": "2 lowongan FGDP", "status": "Ada 1 dengan caveat IPK", "catatan": "Business Development Officer FGDP (deadline 10 Jan 2027) menerima S1 Teknik Pertambangan, TAPI tertulis IPK min. 3,50 (Viciali 3,25). Posisi lain hanya IT Service Group Leader (D3 IT)."}, {"portal": "Adaro Career", "link": "https://adarocareer.com/", "tanggal": "01 Jan 2027", "total": "5 lowongan aktif", "status": "Belum ada yang cocok", "catatan": "Adaro Professional Program: 0. Fresh Grad hanya Outbound Warehouse Crew (SMA/SMK) & Finance/Accounting Staff (Site). Professional Hire butuh 6–10 thn. (Catatan: gunakan https://adarocareer.com tanpa www)."}, {"portal": "PT Amman Mineral Internasional Tbk", "link": "https://careers.amman.co.id/", "tanggal": "01 Jan 2027", "total": "0 lowongan aktif", "status": "Tutup sementara", "catatan": "Semua kategori (Open Pit, Strategic Planning, SHE, Policy & Permitting) menunjukkan tidak ada lowongan terbuka hari ini."}, {"portal": "Jobstreet Indonesia", "link": "https://id.jobstreet.com/id", "tanggal": "01 Jan 2027", "total": "14 lolos filter 0–2/3 thn", "status": "Banyak yang aktif & cocok", "catatan": "Seluruh 14 lowongan sudah dibuka satu per satu untuk memastikan tombol Apply/Lamaran Cepat aktif dan syarat pengalaman sesuai (bukan senior/3–5+ thn)."}];
+const STRATEGIES_DATA = [{"kategori": "Profil Ringkas Viciali", "panduan": "S1 Teknik Pertambangan ITB (IPK 3,25) | 7 bln Technical Analyst di konsultan tambang (Quantus: RKAB, FS, Reklamasi, Pascatambang, perizinan) | 6 bln MagangHub Kementerian ESDM – PPBMN (tata kelola & monev BMN sektor PKP2B) | ~2 bln Kerja Praktik PT Bumi Suksesindo (open-pit emas, produktivitas alat berat). Total pengalaman relevan: ~13–15 bulan."}, {"kategori": "CV Variant 1 — Compliance & Regulatory", "panduan": "Tonjolkan pengalaman RKAB/FS/Reklamasi/Pascatambang (Quantus 7 bln) + tata kelola & monev BMN PKP2B (MagangHub PPBMN ESDM 6 bln). Pakai untuk: Sinarmas Compliance, Universal Konsultan, Merdeka Contract Officer, Land Administrator."}, {"kategori": "CV Variant 2 — Mine Planning & Technical", "panduan": "Tonjolkan software tambang (Minescape, Surpac, ArcGIS, Shot Plus), desain/scheduling dasar, dokumen FS & RKAB, serta rotasi Mining/Tech Services di BSI. Pakai untuk: HRS FGDP, Elsaday Mulia, Petrosea Project/Production Engineer."}, {"kategori": "CV Variant 3 — Mine Planning & Regulatory (Hybrid)", "panduan": "Gabungan kuat teknis + dokumen RKAB/FS untuk posisi Business Development tambang. Pakai untuk: PT Mineral Alam Abadi (Jr. Mine Engineer - BD) & PAMA BD Officer FGDP."}, {"kategori": "CV Variant 4 — Operations & Analyst", "panduan": "Tonjolkan analisis produktivitas alat berat BSI, rekapitulasi data & KPI BMN ESDM 6 bln, dan Advanced Excel. Pakai untuk: Sinarmas ROM TL, Global Energi Lestari Data Analyst, IEC MT, Petrosea Maintenance Planner/Cost Controller, Bahtera QC, Merdeka Inventory."}, {"kategori": "CV Variant 5 — Geotech & Reclamation", "panduan": "Tonjolkan Asisten Lab Mekanika Batuan ITB, fokus geoteknik/lingkungan, Rencana Reklamasi & Pascatambang Quantus, dan ArcGIS. Pakai untuk: Geoservices Jr. Geotechnical, Mine Rehab Specialist, Powerchina Geology Engineer."}, {"kategori": "Catatan Penting Saat Melamar", "panduan": "1) Prioritaskan 'Sangat Tinggi' dulu (Mineral Alam Abadi, Sinarmas Compliance, HRS FGDP) dan posisi dengan deadline dekat (PAMA: 10 Jan 2027). 2) Siapkan skor bahasa Inggris (TOEFL/IELTS) karena beberapa program besar mensyaratkannya. 3) Jangan pernah membayar biaya rekrutmen/travel apapun."}];
+
+const TEMPLATES = [
+  {
+    id: 1,
+    company: "PT Mineral Alam Abadi",
+    role: "Jr. Mine Engineer - Business Development",
+    match: "96%",
+    link: "https://id.jobstreet.com/id/job/96673745",
+    cv: "CV_2_Mine_Planning_and_Regulatory.pdf",
+    channel: "Jobstreet / Email",
+    subject: "Application: Jr. Mine Engineer – Business Development – Viciali Nitya Larissa",
+    body: `Dear Hiring Team at PT Mineral Alam Abadi,
+
+I am writing to apply for the Jr. Mine Engineer – Business Development position. I hold a Bachelor's degree in Mining Engineering from Institut Teknologi Bandung (ITB, GPA 3.25) with over 1 year of relevant experience spanning mining consulting and energy-sector governance.
+
+For 7 months as a Technical Analyst at Quantus Consultan Indonesia, I prepared and finalized key technical documents including Feasibility Studies (FS), RKAB, Reclamation Plans, and Post-Mining Plans in compliance with ESDM standards. Currently, I am completing a 6-month MagangHub internship at the Ministry of Energy and Mineral Resources (PPBMN, PKP2B sector), strengthening my understanding of mining regulatory frameworks and state asset governance. Previously, I also completed a practical work internship in open-pit gold operations at PT Bumi Suksesindo.
+
+Proficient in Minescape, Surpac, ArcGIS, Shot Plus, and Advanced Excel, I am eager to contribute analytical rigor and technical accuracy to Mineral Alam Abadi's mine planning and business development initiatives. I have attached my CV for your consideration and welcome the opportunity for an interview.
+
+Best regards,
+Viciali Nitya Larissa
++62 898 662 9938 | nityalarissa9@gmail.com | linkedin.com/in/nityalarissa`
+  },
+  {
+    id: 2,
+    company: "Sinarmas Mining",
+    role: "Compliance and Reporting Specialist (Site Matarape)",
+    match: "95%",
+    link: "https://id.jobstreet.com/id/job/96636414",
+    cv: "CV_1_Compliance_and_Regulatory.pdf",
+    channel: "Jobstreet / Email",
+    subject: "Application: Compliance and Reporting Specialist (Site Matarape) – Viciali Nitya Larissa",
+    body: `Yth. Tim Rekrutmen Sinarmas Mining,
+
+Saya Viciali Nitya Larissa, lulusan S1 Teknik Pertambangan ITB (IPK 3,25), bermaksud melamar posisi Compliance and Reporting Specialist (Site Matarape). Saya memiliki kombinasi pengalaman lebih dari 1 tahun di dua sisi industri tambang sekaligus: sebagai Technical Analyst di konsultan pertambangan (Quantus Consultan Indonesia, 7 bulan) yang menyusun dokumen RKAB, Rencana Reklamasi, Pascatambang, dan Feasibility Study, serta sebagai peserta MagangHub di Pusat Pengelolaan BMN Kementerian ESDM sektor PKP2B (6 bulan) yang berfokus pada tata kelola, rekapitulasi data, dan monev kepatuhan.
+
+Selain terbiasa menyusun pelaporan regulasi sesuai standar ESDM, saya juga menguasai ArcGIS, Microsoft Office (Advanced Excel & Word), serta siap ditempatkan di area site Sulawesi Tengah. Besar harapan saya untuk dapat berdiskusi lebih lanjut mengenai kontribusi yang dapat saya berikan bagi Sinarmas Mining.
+
+Salam hormat,
+Viciali Nitya Larissa
++62 898 662 9938 | nityalarissa9@gmail.com | linkedin.com/in/nityalarissa`
+  },
+  {
+    id: 3,
+    company: "PT Hasnur Riung Sinergi",
+    role: "HRS Fresh Graduate Development Program 2027!",
+    match: "94%",
+    link: "https://id.jobstreet.com/id/job/95615424",
+    cv: "CV_2_Mine_Planning_and_Regulatory.pdf",
+    channel: "Jobstreet",
+    subject: "Application: HRS FGDP 2027 (Engineering / Production) – Viciali Nitya Larissa",
+    body: `Yth. Tim Rekrutmen PT Hasnur Riung Sinergi,
+
+Saya ingin mendaftarkan diri pada HRS Fresh Graduate Development Program 2027 (jalur Engineering / Production). Saya lulusan S1 Teknik Pertambangan Institut Teknologi Bandung (ITB) dengan IPK 3,25, berpengalaman magang lapangan di tambang terbuka emas PT Bumi Suksesindo, bekerja 7 bulan sebagai Technical Analyst di konsultan tambang (Quantus Consultan Indonesia), serta menjalani MagangHub 6 bulan di PPBMN Kementerian ESDM (sektor PKP2B).
+
+Saya menguasai Minescape, Surpac, ArcGIS, Shot Plus, dan Advanced Excel, memiliki dasar K3 pertambangan (Introduction to Mining OHS – ITB & Mine Safety Induction – BSI), serta siap ditempatkan di seluruh jobsite PT Hasnur Riung Sinergi. Terima kasih atas kesempatan yang diberikan.
+
+Salam hormat,
+Viciali Nitya Larissa
++62 898 662 9938 | nityalarissa9@gmail.com`
+  },
+  {
+    id: 4,
+    company: "Sinarmas Mining",
+    role: "ROM Team Leader (Site KalSel) - ENDP",
+    match: "90%",
+    link: "https://id.jobstreet.com/id/job/96636516",
+    cv: "CV_3_Operations_and_Analyst.pdf",
+    channel: "Jobstreet",
+    subject: "Application: ROM Team Leader (Site KalSel) – ENDP – Viciali Nitya Larissa",
+    body: `Yth. Tim Rekrutmen Sinarmas Mining,
+
+Saya mengajukan diri untuk posisi ROM Team Leader (Site KalSel) – ENDP. Sebagai lulusan S1 Teknik Pertambangan ITB (IPK 3,25), saya memiliki total pengalaman relevan lebih dari 1 tahun di bidang operasional, analisis data, dan tata kelola tambang—meliputi laporan produktivitas alat berat di PT Bumi Suksesindo, 7 bulan sebagai Technical Analyst (Quantus Consultan Indonesia), serta 6 bulan MagangHub di PPBMN Kementerian ESDM (sektor PKP2B).
+
+Saya terbiasa mengelola data operasional, menyusun evaluasi performa secara terstruktur dengan Advanced Excel, memahami dasar K3 pertambangan, serta siap bekerja secara disiplin di site Kalimantan Selatan. Terima kasih atas perhatiannya.
+
+Salam hormat,
+Viciali Nitya Larissa
++62 898 662 9938 | nityalarissa9@gmail.com`
+  },
+  {
+    id: 5,
+    company: "Global Energi Lestari",
+    role: "Data Analyst (Coal Hauling Operations)",
+    match: "89%",
+    link: "https://id.jobstreet.com/id/job/96484936",
+    cv: "CV_3_Operations_and_Analyst.pdf",
+    channel: "Jobstreet",
+    subject: "Application: Data Analyst (Coal Hauling Operations) – Viciali Nitya Larissa",
+    body: `Yth. Tim Rekrutmen Global Energi Lestari,
+
+Saya tertarik melamar posisi Data Analyst (Coal Hauling Operations). Saya lulusan S1 Teknik Pertambangan ITB (IPK 3,25) dengan fokus kuat pada analisis data operasional dan produktivitas alat berat. Pada saat kerja praktik di PT Bumi Suksesindo, saya menyusun laporan produktivitas alat berat berbasis observasi lapangan. Pengalaman saya diperkuat oleh 7 bulan sebagai Technical Analyst (Quantus Consultan Indonesia) dan 6 bulan MagangHub di PPBMN Kementerian ESDM (sektor PKP2B) yang menuntut akurasi tinggi dalam rekapitulasi dan evaluasi data.
+
+Dengan kemampuan Advanced Excel, pemahaman alur operasional tambang terbuka, dan ketelitian dalam pelaporan, saya siap mendukung efisiensi operasional coal hauling di Global Energi Lestari.
+
+Salam hormat,
+Viciali Nitya Larissa
++62 898 662 9938 | nityalarissa9@gmail.com`
+  }
+];
+
+const CV_MAP = {
+  cv1: {
+    fileHtml: "files/CV_1_Compliance_and_Regulatory.html",
+    filePdf: "files/CV_1_Compliance_and_Regulatory.pdf",
+    desc: "<strong>Cocok untuk:</strong> Sinarmas Compliance, Universal Konsultan, Merdeka Contract Officer, Land Administrator."
+  },
+  cv2: {
+    fileHtml: "files/CV_2_Mine_Planning_and_Regulatory.html",
+    filePdf: "files/CV_2_Mine_Planning_and_Regulatory.pdf",
+    desc: "<strong>Cocok untuk:</strong> PT Mineral Alam Abadi (BD), HRS FGDP 2027, PT Elsaday Mulia, PAMA BD Officer FGDP."
+  },
+  cv3: {
+    fileHtml: "files/CV_3_Operations_and_Analyst.html",
+    filePdf: "files/CV_3_Operations_and_Analyst.pdf",
+    desc: "<strong>Cocok untuk:</strong> Sinarmas ROM Team Leader, Global Energi Lestari Data Analyst, IEC MT, Petrosea Maintenance/Cost."
+  }
+};
+
+const STORAGE_KEY = "viciali_job_hub_state_v1";
+let userState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+if (!userState.jobs) userState.jobs = {};
+if (!userState.checklist) userState.checklist = {};
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function copyText(text, msg = "Berhasil disalin") {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+  } else {
+    fallbackCopy(text, msg);
+  }
+}
+function fallbackCopy(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast(msg);
+}
+
+function getJobStatus(no, def) {
+  return (userState.jobs[no] && userState.jobs[no].status) ? userState.jobs[no].status : def;
+}
+function getJobNotes(no, def) {
+  return (userState.jobs[no] && typeof userState.jobs[no].notes === "string") ? userState.jobs[no].notes : (def || "");
+}
+
+function priorityBadge(p) {
+  if (p === "Sangat Tinggi") return `<span class="badge b-st">${p}</span>`;
+  if (p === "Tinggi") return `<span class="badge b-t">${p}</span>`;
+  if (p === "Menengah") return `<span class="badge b-m">${p}</span>`;
+  return `<span class="badge b-s">${p}</span>`;
+}
+
+function renderKPIs() {
+  const total = JOBS_DATA.length;
+  const st = JOBS_DATA.filter(j => j.prioritas === "Sangat Tinggi").length;
+  const t = JOBS_DATA.filter(j => j.prioritas === "Tinggi").length;
+  let applied = 0, interview = 0;
+  JOBS_DATA.forEach(j => {
+    const s = getJobStatus(j.no, j.statusDefault);
+    if (s === "Sudah Apply" || s === "Tunggu Kabar") applied++;
+    if (s === "Interview") { applied++; interview++; }
+  });
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">Lowongan Aktif</span><span class="kpi-dot" style="background:var(--accent);"></span></div>
+      <div class="kpi-val">${total}</div>
+      <div class="kpi-sub">14 Jobstreet &bull; 8 Portal Resmi</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">Sangat Tinggi</span><span class="kpi-dot" style="background:var(--danger);"></span></div>
+      <div class="kpi-val" style="color:var(--danger);">${st}</div>
+      <div class="kpi-sub">${t} prioritas Tinggi</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">Sudah Dilamar</span><span class="kpi-dot" style="background:var(--success);"></span></div>
+      <div class="kpi-val" style="color:var(--success);">${applied}<span style="font-size:16px; color:var(--text-muted); font-weight:500;"> / ${total}</span></div>
+      <div class="kpi-sub">${interview} Interview</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><span class="kpi-label">Deadline Dekat</span><span class="kpi-dot" style="background:var(--warn);"></span></div>
+      <div class="kpi-val" style="font-size:19px; padding-top:4px; color:var(--warn);">10 Jan 2027</div>
+      <div class="kpi-sub">PAMA — BD Officer (FGDP)</div>
+    </div>
+  `;
+}
+
+function renderOverviewExtras() {
+  document.getElementById("portalGrid").innerHTML = PORTALS_DATA.map(p => `
+    <div class="portal-card">
+      <div class="portal-card-head">
+        <div>
+          <a class="portal-link" href="${p.link}" target="_blank">${p.portal} ↗</a>
+          <div class="portal-meta">Cek: ${p.tanggal} &bull; ${p.total}</div>
+        </div>
+        <span class="badge b-cv">${p.status}</span>
+      </div>
+      <div class="portal-note">${p.catatan}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("strategyList").innerHTML = STRATEGIES_DATA.map(s => `
+    <div class="strat-item">
+      <div class="strat-title">${s.kategori}</div>
+      <div class="strat-desc">${s.panduan}</div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll("#checklistBox input[type=checkbox]").forEach(cb => {
+    const li = cb.closest("li");
+    cb.checked = !!userState.checklist[cb.id];
+    li.classList.toggle("checked", cb.checked);
+    cb.addEventListener("change", () => {
+      userState.checklist[cb.id] = cb.checked;
+      li.classList.toggle("checked", cb.checked);
+      saveState();
+    });
+  });
+}
+
+function renderTracker() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const fp = document.getElementById("filterPrioritas").value;
+  const fs = document.getElementById("filterSumber").value;
+  const fst = document.getElementById("filterStatus").value;
+
+  const filtered = JOBS_DATA.filter(j => {
+    const status = getJobStatus(j.no, j.statusDefault);
+    if (fp && j.prioritas !== fp) return false;
+    if (fs && j.sumber !== fs) return false;
+    if (fst && status !== fst) return false;
+    if (q) {
+      const hay = `${j.perusahaan} ${j.posisi} ${j.lokasi} ${j.syarat} ${j.alasan} ${j.cv}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("resultCount").textContent = `Menampilkan ${filtered.length} dari ${JOBS_DATA.length} lowongan`;
+
+  const list = document.getElementById("jobsList");
+  if (!filtered.length) {
+    list.innerHTML = `<div style="text-align:center; padding:34px 16px; color:var(--text-muted); border:1px dashed var(--border-default); border-radius:10px;">Tidak ada lowongan yang cocok dengan filter saat ini.</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(j => {
+    const st = getJobStatus(j.no, j.statusDefault);
+    const notes = getJobNotes(j.no, j.notesDefault).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return `
+      <article class="job-card">
+        <div class="job-card-top">
+          <div class="job-main">
+            <div class="job-badges">
+              <span class="badge b-num">#${j.no}</span>
+              ${priorityBadge(j.prioritas)}
+              <span class="badge b-match">${j.match}% Match</span>
+              <span class="badge b-cv">${j.cv}</span>
+            </div>
+            <div class="job-title">${j.posisi}</div>
+            <div class="job-subline">
+              <span class="job-company">${j.perusahaan}</span>
+              <span>&bull; ${j.lokasi}</span>
+              <span>&bull; ${j.sumber}</span>
+            </div>
+          </div>
+          <div class="job-actions">
+            <a class="btn btn-primary btn-sm" href="${j.link}" target="_blank">Buka Link ↗</a>
+            <select class="status-select" onchange="updateStatus(${j.no}, this.value)">
+              ${["Belum Apply","Sudah Apply","Interview","Tunggu Kabar","Ditolak","Lewati"].map(opt => `<option value="${opt}" ${st === opt ? "selected" : ""}>${opt}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+        <div class="job-card-body">
+          <div class="job-details">
+            <div><strong>Syarat:</strong> ${j.syarat}</div>
+            <div class="job-match-box"><strong>Alasan cocok:</strong> ${j.alasan}</div>
+            ${j.catatan ? `<div class="job-note-warn"><strong>Catatan:</strong> ${j.catatan}</div>` : ""}
+          </div>
+          <div class="job-side">
+            <div class="meta-row"><span class="ml">Deadline / Tayang</span><span class="mv">${j.deadline}</span></div>
+            <div class="meta-row"><span class="ml">Gaji</span><span class="mv">${j.gaji}</span></div>
+            <textarea class="note-input" placeholder="Tgl apply / catatan pribadi..." onchange="updateNotes(${j.no}, this.value)">${notes}</textarea>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+window.updateStatus = function(no, val) {
+  if (!userState.jobs[no]) userState.jobs[no] = {};
+  userState.jobs[no].status = val;
+  saveState();
+  renderKPIs();
+  showToast(`Status #${no} diubah ke "${val}"`);
+};
+
+window.updateNotes = function(no, val) {
+  if (!userState.jobs[no]) userState.jobs[no] = {};
+  userState.jobs[no].notes = val;
+  saveState();
+};
+
+window.resetFilters = function() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("filterPrioritas").value = "";
+  document.getElementById("filterSumber").value = "";
+  document.getElementById("filterStatus").value = "";
+  renderTracker();
+};
+
+window.exportCSV = function() {
+  const headers = ["No","Prioritas","Match %","Perusahaan","Posisi","Sumber","Lokasi","Gaji","Deadline","Versi CV","Link","Status","Catatan Pribadi"];
+  const rows = JOBS_DATA.map(j => [
+    j.no, j.prioritas, j.match + "%", j.perusahaan, j.posisi, j.sumber, j.lokasi,
+    j.gaji, j.deadline, j.cv, j.link,
+    getJobStatus(j.no, j.statusDefault),
+    getJobNotes(j.no, j.notesDefault)
+  ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+  const csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Progress_Lamaran_Viciali_Jan2027.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("File CSV progress berhasil diunduh");
+};
+
+function renderTemplates() {
+  document.getElementById("templateContainer").innerHTML = TEMPLATES.map(t => `
+    <div class="tpl-card">
+      <div class="tpl-head">
+        <div>
+          <h3>${t.id}. ${t.company} — ${t.role}</h3>
+          <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge b-match">Match ${t.match}</span>
+            <span class="badge b-cv">${t.cv}</span>
+            <span class="badge b-s">${t.channel}</span>
+          </div>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="${t.link}" target="_blank">Buka Lowongan ↗</a>
+      </div>
+      <div class="tpl-subject">
+        <span><strong>Subject:</strong> ${t.subject}</span>
+        <button class="btn btn-ghost btn-sm" onclick="copyTplSubject(${t.id})">Copy Subject</button>
+      </div>
+      <div class="tpl-body" id="tplBody_${t.id}">${t.body}</div>
+      <div class="tpl-actions">
+        <button class="btn btn-primary btn-sm" onclick="copyTplBody(${t.id})">Copy Pesan Lamaran</button>
+      </div>
+    </div>
+  `).join("");
+  updateLinkedInMsg();
+}
+
+window.copyTplSubject = function(id) {
+  const t = TEMPLATES.find(x => x.id === id);
+  copyText(t.subject, "Subject email berhasil disalin");
+};
+window.copyTplBody = function(id) {
+  const t = TEMPLATES.find(x => x.id === id);
+  copyText(t.body, `Draft pesan #${id} berhasil disalin`);
+};
+
+window.updateLinkedInMsg = function() {
+  const nama = document.getElementById("liNama").value.trim() || "[Nama]";
+  const posisi = document.getElementById("liPosisi").value.trim() || "[Nama Posisi]";
+  const perusahaan = document.getElementById("liPerusahaan").value.trim() || "[Nama Perusahaan]";
+  const msg = `Halo Kak ${nama}, perkenalkan saya Viciali (Teknik Pertambangan ITB '21). Saat ini saya sedang apply untuk posisi ${posisi} di ${perusahaan}. Saya punya pengalaman 7 bulan sebagai Technical Analyst (RKAB/FS/Reklamasi) dan 6 bulan MagangHub di PPBMN Kementerian ESDM (sektor PKP2B). Kalau Kakak berkenan, apakah boleh saya bertanya singkat tentang alur atau ekspektasi tim untuk posisi tersebut? Terima kasih sebelumnya Kak!`;
+  document.getElementById("linkedinPreview").textContent = msg;
+};
+
+function selectCV(key) {
+  const info = CV_MAP[key];
+  document.querySelectorAll(".cv-tab").forEach(b => b.classList.toggle("active", b.dataset.cv === key));
+  document.getElementById("cvMeta").innerHTML = info.desc;
+  document.getElementById("cvOpenHtml").href = info.fileHtml;
+  document.getElementById("cvDownloadPdf").href = info.filePdf;
+  document.getElementById("cvFrame").src = info.fileHtml;
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll("[data-tab]").forEach(el => {
+    el.classList.toggle("active", el.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === "tab-" + tabName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".tab-btn, .mobile-nav button").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll(".cv-tab").forEach(btn => {
+  btn.addEventListener("click", () => selectCV(btn.dataset.cv));
+});
+
+["searchInput","filterPrioritas","filterSumber","filterStatus"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener(id === "searchInput" ? "input" : "change", renderTracker);
+});
+
+renderKPIs();
+renderOverviewExtras();
+renderTracker();
+renderTemplates();
+selectCV("cv1");
+</script>
+</body>
+</html>
