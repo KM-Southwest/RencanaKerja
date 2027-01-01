@@ -395,7 +395,7 @@
   /* Filters Bar */
   .filters {
     display: grid;
-    grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(130px, 1fr)) auto;
+    grid-template-columns: minmax(190px, 1.5fr) repeat(4, minmax(125px, 1fr)) auto;
     gap: 10px;
     margin-bottom: 16px;
     align-items: center;
@@ -792,7 +792,7 @@
     </div>
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="overview">Ringkasan</button>
-      <button class="tab-btn" data-tab="tracker">Tracker Loker <span class="tab-count">22</span></button>
+      <button class="tab-btn" data-tab="tracker">Tracker Loker <span class="tab-count" id="navJobCount">35</span></button>
       <button class="tab-btn" data-tab="templates">Template Pesan <span class="tab-count">5+1</span></button>
       <button class="tab-btn" data-tab="cv">Preview CV <span class="tab-count">3</span></button>
     </nav>
@@ -868,6 +868,15 @@
           <option value="Tunggu Kabar">Tunggu Kabar</option>
           <option value="Ditolak">Ditolak</option>
           <option value="Lewati">Lewati</option>
+        </select>
+        <select id="sortBy" aria-label="Urutkan lowongan">
+          <option value="match_desc">Urut: Match Tertinggi</option>
+          <option value="match_asc">Urut: Match Terendah</option>
+          <option value="tayang_new">Urut: Terbaru Tayang</option>
+          <option value="deadline_soon">Urut: Deadline Terdekat</option>
+          <option value="prioritas">Urut: Prioritas</option>
+          <option value="company_asc">Urut: Perusahaan (A–Z)</option>
+          <option value="no_asc">Urut: Nomor (#1–#35)</option>
         </select>
         <button class="btn btn-ghost btn-sm" onclick="resetFilters()">Reset</button>
       </div>
@@ -1200,13 +1209,62 @@ function renderOverviewExtras() {
   });
 }
 
+
+function parseTayangAgeDays(str) {
+  if (!str) return 99999;
+  const s = String(str).toLowerCase().trim();
+  if (s.includes("tidak dicantumkan")) return 99999;
+  let m = s.match(/(\d+)\+?\s*hari\s*lalu/);
+  if (m) return parseInt(m[1], 10);
+  m = s.match(/(\d+)\s*minggu\s*lalu/);
+  if (m) return parseInt(m[1], 10) * 7;
+  m = s.match(/(\d+)\s*bulan\s*lalu/);
+  if (m) return parseInt(m[1], 10) * 30;
+  // Parse explicit date like "26 Des 2026", "30 Sep 2026", "01 Oct 2026"
+  const months = { jan:0, feb:1, mar:2, apr:3, mei:4, may:4, jun:5, jul:6, agu:7, aug:7, sep:8, okt:9, oct:9, nov:10, des:11, dec:11 };
+  m = s.match(/(\d{1,2})\s+([a-z]{3})[a-z]*\s+(\d{4})/);
+  if (m && months[m[2]] !== undefined) {
+    const d = new Date(parseInt(m[3],10), months[m[2]], parseInt(m[1],10));
+    const ref = new Date(2027, 0, 1);
+    return Math.max(0, Math.round((ref - d) / 86400000));
+  }
+  return 99999;
+}
+
+function parseDeadlineTime(str) {
+  if (!str) return Number.MAX_SAFE_INTEGER;
+  const s = String(str).toLowerCase().trim();
+  const months = { jan:0, feb:1, mar:2, apr:3, mei:4, may:4, jun:5, jul:6, agu:7, aug:7, sep:8, okt:9, oct:9, nov:10, des:11, dec:11 };
+  const m = s.match(/(\d{1,2})\s+([a-z]{3})[a-z]*\s+(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+  if (m && months[m[2]] !== undefined) {
+    return new Date(parseInt(m[3],10), months[m[2]], parseInt(m[1],10), parseInt(m[4]||"23",10), parseInt(m[5]||"59",10)).getTime();
+  }
+  return Number.MAX_SAFE_INTEGER;
+}
+
+const PRIO_RANK = { "Sangat Tinggi": 1, "Tinggi": 2, "Menengah": 3, "Stretch / Catatan": 4 };
+
 function renderTracker() {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   const fp = document.getElementById("filterPrioritas").value;
   const fs = document.getElementById("filterSumber").value;
   const fst = document.getElementById("filterStatus").value;
 
-  const filtered = [...JOBS_DATA].sort((a, b) => b.match - a.match).filter(j => {
+  const sortEl = document.getElementById("sortBy");
+  const sortMode = sortEl ? sortEl.value : "match_desc";
+  const sorted = [...JOBS_DATA].sort((a, b) => {
+    switch (sortMode) {
+      case "match_asc":     return a.match - b.match || a.no - b.no;
+      case "tayang_new":    return parseTayangAgeDays(a.tayang) - parseTayangAgeDays(b.tayang) || b.match - a.match;
+      case "deadline_soon": return parseDeadlineTime(a.deadline) - parseDeadlineTime(b.deadline) || b.match - a.match;
+      case "prioritas":     return (PRIO_RANK[a.prioritas]||9) - (PRIO_RANK[b.prioritas]||9) || b.match - a.match;
+      case "company_asc":   return a.perusahaan.localeCompare(b.perusahaan, "id") || b.match - a.match;
+      case "no_asc":        return a.no - b.no;
+      case "match_desc":
+      default:              return b.match - a.match || a.no - b.no;
+    }
+  });
+  const filtered = sorted.filter(j => {
     const status = getJobStatus(j.no, j.statusDefault);
     if (fp && j.prioritas !== fp) return false;
     if (fs && j.sumber !== fs) return false;
@@ -1276,7 +1334,8 @@ window.updateStatus = function(no, val) {
   if (!userState.jobs[no]) userState.jobs[no] = {};
   userState.jobs[no].status = val;
   saveState();
-  renderKPIs();
+  const navCnt = document.getElementById("navJobCount"); if (navCnt) navCnt.textContent = JOBS_DATA.length;
+renderKPIs();
   showToast(`Status #${no} diubah ke "${val}"`);
 };
 
@@ -1291,6 +1350,8 @@ window.resetFilters = function() {
   document.getElementById("filterPrioritas").value = "";
   document.getElementById("filterSumber").value = "";
   document.getElementById("filterStatus").value = "";
+  const sortEl = document.getElementById("sortBy");
+  if (sortEl) sortEl.value = "match_desc";
   renderTracker();
 };
 
@@ -1384,7 +1445,7 @@ document.querySelectorAll(".cv-tab").forEach(btn => {
   btn.addEventListener("click", () => selectCV(btn.dataset.cv));
 });
 
-["searchInput","filterPrioritas","filterSumber","filterStatus"].forEach(id => {
+["searchInput","filterPrioritas","filterSumber","filterStatus","sortBy"].forEach(id => {
   const el = document.getElementById(id);
   el.addEventListener(id === "searchInput" ? "input" : "change", renderTracker);
 });
